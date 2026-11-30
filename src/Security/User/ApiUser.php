@@ -41,11 +41,6 @@ final class ApiUser implements OxidAwareUserInterface, PasswordAuthenticatedUser
         return $this->password;
     }
 
-    #[\Deprecated]
-    public function eraseCredentials(): void
-    {
-    }
-
     public function __serialize(): array
     {
         return [

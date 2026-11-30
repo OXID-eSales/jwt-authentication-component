@@ -18,12 +18,12 @@
     ],
     "require": {
         "php": "^8.4",
-        "symfony/security-core": "^7.3",
-        "symfony/security-http": "^7.3",
-        "symfony/http-foundation": "^7.3",
-        "symfony/http-kernel": "^7.3",
-        "symfony/routing": "^7.3",
-        "symfony/event-dispatcher": "^7.3",
+        "symfony/security-core": "^8.2",
+        "symfony/security-http": "^8.2",
+        "symfony/http-foundation": "^8.2",
+        "symfony/http-kernel": "^8.2",
+        "symfony/routing": "^8.2",
+        "symfony/event-dispatcher": "^8.2",
         "lcobucci/jwt": "^5.0"
     },
     "require-dev": {

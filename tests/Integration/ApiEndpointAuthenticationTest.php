@@ -166,6 +166,22 @@ final class ApiEndpointAuthenticationTest extends TestCase
         $this->assertContains('ROLE_USER', $response['body']['roles']);
     }
 
+    public function testLoginWithFormDataIsRejected(): void
+    {
+        $ch = curl_init(self::BASE_URL . '/api/login');
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
+            'username' => $this->regularUsername,
+            'password' => $this->regularPassword,
+        ]));
+
+        $responseBody = curl_exec($ch);
+
+        $this->assertSame(400, curl_getinfo($ch, CURLINFO_HTTP_CODE));
+        $this->assertSame('Invalid login request', json_decode($responseBody, true)['error']);
+    }
+
     private function login(string $username, string $password): string
     {
         $response = $this->curl('POST', '/api/login', [
